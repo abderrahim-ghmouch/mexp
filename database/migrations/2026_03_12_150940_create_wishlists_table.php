@@ -11,15 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('routes', function (Blueprint $table) {
+        Schema::create('wishlists', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('itinerary_id')->constrained()->onDelete('cascade');
+            $table->unique(['user_id', 'itinerary_id']);
             $table->timestamps();
-            $table->string('title');
-            $table->text('description')->nullable();
-            $table->foreignId('category_id')->constrained()->onDelete('cascade');
-            $table->date('start_date');
-            $table->date('end_date');
-             });
+        });
     }
 
     /**
@@ -27,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('routes');
+        Schema::dropIfExists('wishlists');
     }
 };

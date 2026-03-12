@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Destination;
 
-class Route extends Model
+class Itinerary extends Model
 {
     protected $fillable=[
         'title',
@@ -22,5 +22,10 @@ class Route extends Model
     public function destination(){
 
     return $this->hasMany(Destination::class);
+    }
+
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
     }
 }

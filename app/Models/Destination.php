@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Route;
+use App\Models\Itinerary;
 
 
 class Destination extends Model
@@ -12,10 +12,8 @@ class Destination extends Model
     'name',
     'rental_adress'
     ];
-    public function route(){
-
-    return $this->belongsTo(Route::class);
-
+    public function itinerary(){
+        return $this->belongsTo(Itinerary::class);
     }
 }
 

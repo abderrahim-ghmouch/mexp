@@ -21,10 +21,38 @@ return response()->json([
     'data'=>$validated
 ],201);
     }
+
+
     public function update(request $request,$id){
         $route=Route::find($id);
  if(!$route){
-    return res
+    return response()->json([
+        'message'=>'Route not found'
+    ],404);}
+
+    else{
+        $validateed=$request->validate([
+            'title',
+            'description',
+            'category',
+            'start_date',
+         ' end_date'
+
+        ]);
+        $route->update($validateed);
+        return response()->json([
+            'message'=>'Route updated successfully',
+            'data'=>$validateed
+        ],200);
+
+    }
+
+    puplic function delete($id){
+        $route=Route::find($id);
+        if(!Route){
+            return
+        }
+    }
 
  }
 }

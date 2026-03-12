@@ -46,12 +46,15 @@ class User extends Authenticatable implements JWTSubject
             'password' => 'hashed',
         ];
     }
-   public function getJWTIdentifier()
+    public function getJWTIdentifier()
     {
         return $this->getKey();
     }
-    
-     public function getJWTCustomClaims()
+
+    /**
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     */
+    public function getJWTCustomClaims()
     {
         return [];
     }

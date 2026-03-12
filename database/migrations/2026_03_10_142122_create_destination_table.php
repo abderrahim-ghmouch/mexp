@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('destination', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreign('route_id')->references('id')->on('routes')->delete()->oncascade();
+          $table->foreignId('route_id')->constrained('routes')->cascadeOnDelete();
             $table->string('name');
             $table->string('renatal_adrees');
 

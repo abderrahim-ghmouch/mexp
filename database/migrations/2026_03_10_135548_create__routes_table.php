@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('_routes', function (Blueprint $table) {
+        Schema::create('routes', function (Blueprint $table) {
             $table->id();
-            $table->foreign('route_id')->references('id')->on('routes')->cascadeOnDelete();
             $table->timestamps();
             $table->string('title');
             $table->string('category');
             $table->date('start_date');
-            $table->date('end_date');   });
+            $table->date('end_date');
+             });
     }
 
     /**
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('_routes');
+        Schema::dropIfExists('routes');
     }
 };

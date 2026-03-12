@@ -6,7 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Route;
 class RouteController extends Controller
 {
+public function index(request $request){
 
+
+}
 
 public function create(request $request){
 

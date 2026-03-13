@@ -1,11 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ItineraryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\ItineraryController;
-use App\Http\Controllers\WishlistController;
 
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
@@ -18,13 +16,13 @@ Route::middleware('auth:api')->group(function () {
     Route::get('me', [AuthController::class, 'me']);
     Route::post('logout', [AuthController::class, 'logout']);
 
+    // Itinerary management
     Route::post('itineraries', [ItineraryController::class, 'create']);
     Route::put('itineraries/{id}', [ItineraryController::class, 'update']);
     Route::delete('itineraries/{id}', [ItineraryController::class, 'delete']);
 
-    // Wishlist
-    Route::get('wishlist', [WishlistController::class, 'index']);
-    Route::post('wishlist', [WishlistController::class, 'store']);
-    Route::delete('wishlist/{itinerary_id}', [WishlistController::class, 'destroy']);
+    // Wishlist managed via ItineraryController
+    Route::get('wishlist', [ItineraryController::class, 'wishlistIndex']);
+    Route::post('wishlist', [ItineraryController::class, 'addToWishlist']);
+    Route::delete('wishlist/{itinerary_id}', [ItineraryController::class, 'removeFromWishlist']);
 });
-

@@ -19,9 +19,9 @@ class Itinerary extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function destination(){
-
-    return $this->hasMany(Destination::class);
+    public function destinations()
+    {
+        return $this->hasMany(Destination::class);
     }
 
     public function wishlists()

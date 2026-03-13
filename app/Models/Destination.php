@@ -9,11 +9,12 @@ use App\Models\Itinerary;
 class Destination extends Model
 {
     protected $fillable = [
-    'name',
-    'rental_adress'
+        'name',
+        'rental_address',
+        'itinerary_id'
     ];
     public function itinerary(){
-        return $this->belongsTo(Itinerary::class);
+    return $this->belongsTo(Itinerary::class);
     }
 }
 

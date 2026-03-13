@@ -9,10 +9,15 @@ use Illuminate\Support\Facades\Auth;
 
 class ItineraryController extends Controller
 {
-public function index(request $request){
+    public function index(Request $request)
+    {
+        $itineraries = Itinerary::with(['category', 'destinations'])->get();
 
-
-}
+        return response()->json([
+            'message' => 'Itineraries retrieved successfully',
+            'data' => $itineraries
+        ], 200);
+    }
 
 public function create(Request $request)
     {
@@ -25,6 +30,8 @@ public function create(Request $request)
             'destinations' => 'required|array|min:2',
             'destinations.*.name' => 'required|string',
             'destinations.*.rental_address' => 'required|string',
+            'destinations.*.recommended_places' => 'nullable|string',
+            'destinations.*.activities' => 'nullable|string',
         ]);
 
         $itinerary = Itinerary::create([

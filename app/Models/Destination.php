@@ -11,7 +11,9 @@ class Destination extends Model
     protected $fillable = [
         'name',
         'rental_address',
-        'itinerary_id'
+        'itinerary_id',
+        'recommended_places',
+        'activities'
     ];
     public function itinerary(){
     return $this->belongsTo(Itinerary::class);
